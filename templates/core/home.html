@@ -1,0 +1,51 @@
+{% extends "base/base.html" %}
+
+{% block title %}Home | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 fw-bold mb-3">Noticia</h2>
+
+        {% if noticia %}
+          <div class="row g-3">
+            <div class="col-md-4">
+              {% if noticia.imagen %}
+                <img src="{{ noticia.imagen.url }}" class="img-fluid rounded" alt="{{ noticia.titulo }}">
+              {% else %}
+                <div class="border rounded d-flex align-items-center justify-content-center bg-light" style="height:180px;">
+                  <span class="text-muted">Sin imagen</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="col-md-8">
+              <p class="mb-1"><span class="fw-semibold">Fecha:</span> {{ noticia.fecha|date:"d/m/Y" }}</p>
+              <p class="mb-1"><span class="fw-semibold">Título:</span> {{ noticia.titulo }}</p>
+              <p class="mb-0"><span class="fw-semibold">Contenido:</span> {{ noticia.contenido|truncatechars:300 }}</p>
+            </div>
+          </div>
+        {% else %}
+          <div class="alert alert-info mb-0">
+            No hay noticias registradas todavía.
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="h6 fw-bold mb-2">Texto</h3>
+        <p class="text-muted mb-0">
+          Este espacio se usará para información destacada del Home (presentación, promociones, etc.).
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

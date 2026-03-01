@@ -1,0 +1,160 @@
+{% extends "base/base.html" %}
+
+{% block title %}Empresa | Materials Fadrell{% endblock %}
+
+{% block content %}
+
+<!-- Encabezado / Hero -->
+<div class="p-4 p-md-5 mb-4 rounded-4 text-bg-dark shadow-sm">
+  <div class="col-lg-8">
+    <h2 class="fw-bold mb-2">Materials Fadrell</h2>
+    <p class="mb-0 text-white-50">
+      Construimos confianza con materiales de calidad, atención clara y soluciones prácticas para cada proyecto.
+    </p>
+  </div>
+</div>
+
+<!-- Misión / Visión -->
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge text-bg-primary">Misión</span>
+          <span class="text-muted small">Lo que hacemos</span>
+        </div>
+        <p class="mb-0">
+          Proveer materiales y productos confiables para construcción y mantenimiento, con asesoría honesta,
+          disponibilidad y entrega oportuna, ayudando a nuestros clientes a ejecutar proyectos seguros y duraderos.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="badge text-bg-success">Visión</span>
+          <span class="text-muted small">Hacia dónde vamos</span>
+        </div>
+        <p class="mb-0">
+          Ser una empresa referente por su servicio y calidad, reconocida por modernizar la atención al cliente,
+          ampliar el catálogo y fortalecer alianzas para ofrecer mejores precios y soluciones integrales.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Valores -->
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <h3 class="h5 fw-bold mb-0">Valores</h3>
+      <span class="badge text-bg-warning">Cultura de trabajo</span>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">✅ Integridad</div>
+          <div class="text-muted small">Recomendamos lo correcto, sin vender “por vender”.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">⚡ Rapidez</div>
+          <div class="text-muted small">Atendemos con agilidad y damos respuestas claras.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">🏗️ Calidad</div>
+          <div class="text-muted small">Productos probados y selección responsable.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">🤝 Servicio</div>
+          <div class="text-muted small">Acompañamos al cliente antes, durante y después.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">📦 Orden</div>
+          <div class="text-muted small">Inventario y procesos que evitan retrasos.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="fw-semibold">🌱 Responsabilidad</div>
+          <div class="text-muted small">Uso eficiente de recursos y mejora continua.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Organigrama (placeholder visual) -->
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+      <h3 class="h5 fw-bold mb-0">Organigrama</h3>
+      <span class="text-muted small">Estructura interna</span>
+    </div>
+
+    <div class="alert alert-info mb-3">
+      Aquí puedes colocar una imagen del organigrama. En el siguiente paso agregaremos “Colaboradores” desde la base de datos.
+    </div>
+
+    <!-- Mock organigrama simple (visual) -->
+    <div class="d-flex flex-column align-items-center gap-3">
+      <div class="px-4 py-2 rounded-4 bg-primary text-white fw-semibold shadow-sm">
+        Gerencia General
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <div class="px-3 py-2 rounded-4 bg-light border shadow-sm">Ventas</div>
+        <div class="px-3 py-2 rounded-4 bg-light border shadow-sm">Bodega</div>
+        <div class="px-3 py-2 rounded-4 bg-light border shadow-sm">Compras</div>
+        <div class="px-3 py-2 rounded-4 bg-light border shadow-sm">Logística</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4">
+
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <h3 class="h5 fw-bold mb-0">Colaboradores</h3>
+  <span class="badge text-bg-secondary">{{ colaboradores|length }} miembros</span>
+</div>
+
+{% if colaboradores %}
+  <div class="row g-3">
+    {% for c in colaboradores %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          {% if c.foto %}
+            <img src="{{ c.foto.url }}" class="card-img-top" style="height:220px; object-fit:cover;" alt="{{ c.nombre }}">
+          {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height:220px;">
+              <span class="text-muted">Sin foto</span>
+            </div>
+          {% endif %}
+          <div class="card-body">
+            <h4 class="h6 fw-bold mb-1">{{ c.nombre }}</h4>
+            <div class="text-muted">{{ c.cargo }}</div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info mb-0">
+    No hay colaboradores registrados.
+  </div>
+{% endif %}
+
+{% endblock %}

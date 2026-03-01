@@ -1,0 +1,118 @@
+{% extends "base/base.html" %}
+
+{% block title %}Clima | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="h5 fw-bold mb-0">Clima Actual</h2>
+    <div class="text-muted small">Datos en tiempo real desde nuestra API</div>
+  </div>
+  <button id="btnActualizar" class="btn btn-primary">
+    Actualizar
+  </button>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <h3 class="h6 fw-bold mb-0">Resumen</h3>
+          <span id="estado" class="badge text-bg-secondary">Cargando...</span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="p-3 rounded-4 bg-light border h-100">
+              <div class="text-muted small">Temperatura</div>
+              <div class="display-6 fw-bold" id="temp">--</div>
+              <div class="text-muted" id="tempUnit">°C</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-3 rounded-4 bg-light border h-100">
+              <div class="text-muted small">Humedad</div>
+              <div class="display-6 fw-bold" id="hum">--</div>
+              <div class="text-muted">%</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-3 rounded-4 bg-light border h-100">
+              <div class="text-muted small">Viento</div>
+              <div class="display-6 fw-bold" id="wind">--</div>
+              <div class="text-muted">km/h</div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="d-flex flex-wrap gap-3 small text-muted">
+          <div><span class="fw-semibold">Hora:</span> <span id="time">--</span></div>
+          <div><span class="fw-semibold">Zona:</span> <span id="tz">--</span></div>
+          <div><span class="fw-semibold">Coordenadas:</span> <span id="coords">--</span></div>
+        </div>
+
+        <div id="errorBox" class="alert alert-danger mt-3 d-none"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h3 class="h6 fw-bold mb-2">¿Cómo funciona?</h3>
+        <p class="text-muted mb-0">
+          Esta pantalla consume un endpoint interno del sistema (<code>/clima/api/actual/</code>),
+          el cual consulta un proveedor externo y devuelve la información en formato JSON.
+          Esto permite separar “datos” (API) de “presentación” (UI), facilitando mantenimiento.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function cargarClima() {
+    const estado = document.getElementById("estado");
+    const errorBox = document.getElementById("errorBox");
+
+    estado.className = "badge text-bg-secondary";
+    estado.textContent = "Cargando...";
+    errorBox.classList.add("d-none");
+    errorBox.textContent = "";
+
+    try {
+      const resp = await fetch("{% url 'clima:api_actual' %}");
+      const data = await resp.json();
+
+      if (!data.ok) {
+        throw new Error(data.error || "Error consultando la API");
+      }
+
+      document.getElementById("temp").textContent = data.current.temperature_2m ?? "--";
+      document.getElementById("hum").textContent = data.current.relative_humidity_2m ?? "--";
+      document.getElementById("wind").textContent = data.current.wind_speed_10m ?? "--";
+
+      document.getElementById("time").textContent = data.current.time ?? "--";
+      document.getElementById("tz").textContent = data.timezone ?? "--";
+      document.getElementById("coords").textContent = `${data.lat}, ${data.lon}`;
+
+      estado.className = "badge text-bg-success";
+      estado.textContent = "Actualizado";
+    } catch (e) {
+      estado.className = "badge text-bg-danger";
+      estado.textContent = "Error";
+
+      errorBox.textContent = e.message;
+      errorBox.classList.remove("d-none");
+    }
+  }
+
+  document.getElementById("btnActualizar").addEventListener("click", cargarClima);
+  cargarClima();
+</script>
+{% endblock %}

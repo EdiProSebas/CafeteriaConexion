@@ -1,0 +1,57 @@
+{% extends "base/base.html" %}
+
+{% block title %}Localización | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+  <div>
+    <h2 class="h5 fw-bold mb-0">Localización</h2>
+    <div class="text-muted small">Encuéntranos fácilmente</div>
+  </div>
+  <span class="badge text-bg-primary px-3 py-2">📍 Ubicación</span>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <h3 class="h6 fw-bold mb-2">Dirección</h3>
+        <p class="text-muted mb-3">
+          
+        </p>
+
+        <ul class="list-unstyled mb-0">
+          <li class="mb-2"><span class="fw-semibold">Ciudad:</span> Pichincha, Quito</li>
+          <li class="mb-2"><span class="fw-semibold">Sector:</span> Puengasi </li>
+          <li class="mb-2"><span class="fw-semibold">Teléfono:</span> 23234367</li>
+          <li><span class="fw-semibold">Horario:</span> 9:00 AM - 6:00 PM </li>
+        </ul>
+
+        <div class="mt-3">
+          <a class="btn btn-outline-primary" href="{% url 'contacto:form' %}">
+            Contactar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-2">
+        <!-- Mapa (reemplazar src por el embed real de Google Maps) -->
+        <div class="ratio ratio-16x9 rounded overflow-hidden">
+          <iframe
+            src="https://www.google.com/maps?q=quito%20Ecuador&output=embed"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

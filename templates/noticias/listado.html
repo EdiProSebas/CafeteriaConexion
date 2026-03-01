@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+
+{% block title %}Noticias | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2 class="h5 fw-bold mb-0">Noticias</h2>
+  <span class="badge text-bg-secondary">{{ noticias|length }} publicadas</span>
+</div>
+
+{% if noticias %}
+  <div class="row g-3">
+    {% for n in noticias %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+
+          {% if n.imagen %}
+            <img src="{{ n.imagen.url }}" class="card-img-top" alt="{{ n.titulo }}">
+          {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;">
+              <span class="text-muted">Sin imagen</span>
+            </div>
+          {% endif %}
+
+          <div class="card-body">
+            <div class="small text-muted mb-2">
+              {{ n.fecha|date:"d/m/Y" }}
+            </div>
+
+            <h3 class="h6 fw-bold">{{ n.titulo }}</h3>
+
+            <p class="text-muted mb-0">
+              {{ n.contenido|truncatechars:140 }}
+            </p>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    No hay noticias registradas todavía.
+  </div>
+{% endif %}
+{% endblock %}

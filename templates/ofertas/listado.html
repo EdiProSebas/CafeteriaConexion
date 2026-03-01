@@ -1,0 +1,98 @@
+{% extends "base/base.html" %}
+
+{% block title %}Oferta del Mes | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="h5 fw-bold mb-0">Oferta del Mes</h2>
+    <div class="text-muted small">Promociones vigentes por tiempo limitado</div>
+  </div>
+  <span class="badge text-bg-danger px-3 py-2">🔥 PROMOS</span>
+</div>
+
+{% if ofertas %}
+  <!-- Banner principal: primera oferta -->
+  {% with principal=ofertas.0 %}
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-md-5">
+          {% if principal.imagen %}
+            <img src="{{ principal.imagen.url }}" class="img-fluid h-100 w-100 rounded-start" style="object-fit: cover;" alt="{{ principal.titulo }}">
+          {% else %}
+            <div class="h-100 d-flex align-items-center justify-content-center bg-light rounded-start" style="min-height: 260px;">
+              <span class="text-muted">Sin imagen</span>
+            </div>
+          {% endif %}
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge text-bg-warning">OFERTA DESTACADA</span>
+              <span class="badge text-bg-success">VIGENTE</span>
+            </div>
+
+            <h3 class="h4 fw-bold mb-2">{{ principal.titulo }}</h3>
+            <p class="text-muted mb-3">{{ principal.descripcion }}</p>
+
+            <div class="d-flex align-items-end justify-content-between flex-wrap gap-3">
+              <div>
+                <div class="text-muted small">Precio oferta</div>
+                <div class="display-6 fw-bold text-primary mb-0">${{ principal.precio_oferta }}</div>
+              </div>
+
+              <a class="btn btn-primary btn-lg" href="{% url 'contacto:form' %}">
+                Solicitar oferta
+              </a>
+            </div>
+
+            <div class="mt-3 small text-muted">
+              *Promoción válida hasta agotar stock.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endwith %}
+
+  <!-- Otras ofertas -->
+  {% if ofertas|length > 1 %}
+    <div class="row g-3">
+      {% for o in ofertas|slice:"1:" %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="position-relative">
+              {% if o.imagen %}
+                <img src="{{ o.imagen.url }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ o.titulo }}">
+              {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+                  <span class="text-muted">Sin imagen</span>
+                </div>
+              {% endif %}
+
+              <span class="badge text-bg-danger position-absolute top-0 start-0 m-2 px-3 py-2">
+                -PROMO
+              </span>
+            </div>
+
+            <div class="card-body">
+              <h4 class="h6 fw-bold mb-2">{{ o.titulo }}</h4>
+              <p class="text-muted small mb-3">{{ o.descripcion|truncatechars:110 }}</p>
+
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="fw-bold text-primary fs-5">${{ o.precio_oferta }}</div>
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'contacto:form' %}">Me interesa</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+{% else %}
+  <div class="alert alert-info">
+    No hay ofertas vigentes en este momento.
+  </div>
+{% endif %}
+{% endblock %}

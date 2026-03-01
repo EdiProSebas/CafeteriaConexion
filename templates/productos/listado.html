@@ -1,0 +1,45 @@
+{% extends "base/base.html" %}
+
+{% block title %}Productos | Materials Fadrell{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h5 fw-bold mb-0">Productos</h2>
+  <span class="badge text-bg-secondary">{{ productos|length }} disponibles</span>
+</div>
+
+{% if productos %}
+  <div class="row g-3">
+
+    {% for p in productos %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+
+          {% if p.imagen %}
+            <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}">
+          {% else %}
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height:180px;">
+              <span class="text-muted">Sin imagen</span>
+            </div>
+          {% endif %}
+
+          <div class="card-body">
+            <h3 class="h6 fw-bold">{{ p.nombre }}</h3>
+            <p class="text-muted small">{{ p.descripcion|truncatechars:120 }}</p>
+          </div>
+
+          <div class="card-footer bg-white border-0">
+            <span class="fw-bold text-primary">${{ p.precio }}</span>
+          </div>
+
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    No hay productos disponibles.
+  </div>
+{% endif %}
+{% endblock %}

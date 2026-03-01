@@ -1,0 +1,8 @@
+.navbar .nav-link {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.navbar .nav-link:hover {
+  text-decoration: underline;
+}
